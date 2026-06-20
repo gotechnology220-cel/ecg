@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EEC Energy Resources (T) Limited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2d4f;
+    --navy-dark: #0f1e35;
+    --teal: #1a8f7a;
+    --teal-light: #2ec4a4;
+    --teal-pale: #e0f5f0;
+    --gold: #c8922a;
+    --gold-light: #e8a93a;
+    --slate: #4a5568;
+    --light-bg: #f7f9fc;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --text: #1a202c;
+    --text-muted: #718096;
+    --shadow: 0 4px 24px rgba(26,45,79,0.10);
+    --shadow-lg: 0 12px 48px rgba(26,45,79,0.16);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(15,30,53,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 72px;
+  }
+  .logo-area { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo-icon {
+    width: 46px; height: 46px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif; font-weight: 900;
+    font-size: 16px; color: white; letter-spacing: 0.5px;
+  }
+  .logo-text { color: white; }
+  .logo-text strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0.5px; }
+  .logo-text span { font-size: 11px; color: rgba(255,255,255,0.55); letter-spacing: 1px; text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 2px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: white; background: rgba(255,255,255,0.08); }
+  .nav-links .nav-cta {
+    background: var(--teal); color: white; margin-left: 8px;
+    padding: 8px 20px;
+  }
+  .nav-links .nav-cta:hover { background: var(--teal-light); }
+  .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: white; margin: 5px 0; border-radius: 2px; transition: 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; height: 100vh; min-height: 680px;
+    overflow: hidden; display: flex; align-items: center;
+  }
+  .hero-slides { position: absolute; inset: 0; }
+  .slide {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 1.2s ease;
+  }
+  .slide.active { opacity: 1; }
+  .slide::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(105deg, rgba(10,22,40,0.78) 0%, rgba(10,22,40,0.35) 100%);
+  }
+
+  /* Slide backgrounds using SVG patterns (no external images needed) */
+  .slide-1 { background: linear-gradient(135deg, #0a2240 0%, #0f3d2e 50%, #0a1a2e 100%); }
+  .slide-2 { background: linear-gradient(135deg, #1a3a2a 0%, #0d2a3a 50%, #0a1628 100%); }
+  .slide-3 { background: linear-gradient(135deg, #261028 0%, #1a2040 50%, #0a1628 100%); }
+  .slide-4 { background: linear-gradient(135deg, #0a2240 0%, #1a1a10 50%, #1a2a10 100%); }
+  .slide-5 { background: linear-gradient(135deg, #1a0a0a 0%, #2a1a0a 50%, #0a2040 100%); }
+
+  .slide-inner {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .slide-1 .slide-inner { background: radial-gradient(ellipse 80% 60% at 60% 50%, rgba(26,143,122,0.18) 0%, transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500'%3E%3Cg opacity='0.12'%3E%3Cellipse cx='500' cy='250' rx='300' ry='200' fill='%231a8f7a'/%3E%3Crect x='460' y='100' width='8' height='300' rx='4' fill='%23aaa'/%3E%3Crect x='440' y='120' width='48' height='20' rx='3' fill='%23888'/%3E%3Crect x='445' y='150' width='38' height='15' rx='3' fill='%23888'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat; }
+
+  .hero-content {
+    position: relative; z-index: 10;
+    max-width: 1280px; margin: 0 auto; padding: 0 2rem;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(46,196,164,0.15); border: 1px solid rgba(46,196,164,0.3);
+    color: var(--teal-light); padding: 6px 16px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--teal-light); border-radius: 50%; }
+  .hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900; color: white; line-height: 1.08;
+    margin-bottom: 24px; max-width: 720px;
+  }
+  .hero-title .accent { color: var(--teal-light); }
+  .hero-subtitle {
+    font-size: clamp(15px, 2vw, 18px); color: rgba(255,255,255,0.72);
+    max-width: 540px; line-height: 1.7; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--teal); color: white; padding: 15px 32px;
+    border-radius: 10px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(46,196,164,0.35); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: white;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    padding: 15px 32px; border-radius: 10px; font-weight: 600; font-size: 15px;
+    text-decoration: none; cursor: pointer; transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.08); }
+
+  /* Slide indicators */
+  .slide-dots {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    z-index: 20; display: flex; gap: 10px;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 4px;
+    background: rgba(255,255,255,0.35); cursor: pointer;
+    transition: all 0.4s; border: none;
+  }
+  .dot.active { width: 28px; background: var(--teal-light); }
+
+  /* Slide caption bar */
+  .slide-caption {
+    position: absolute; bottom: 80px; right: 2rem; z-index: 20;
+    background: rgba(255,255,255,0.08); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 12px 18px; max-width: 220px;
+    color: white; font-size: 12px; line-height: 1.5;
+  }
+  .slide-caption strong { display: block; font-size: 13px; font-weight: 600; color: var(--teal-light); margin-bottom: 2px; }
+
+  /* SVG scene layers */
+  .scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--navy-dark); color: white;
+    padding: 0;
+  }
+  .stats-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 28px 24px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px; font-weight: 800; color: var(--teal-light);
+  }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+  /* ── SECTIONS ── */
+  section { scroll-margin-top: 72px; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .eyebrow {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 800; color: var(--navy); line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-sub { font-size: 16px; color: var(--text-muted); max-width: 580px; margin: 0 auto; line-height: 1.7; }
+
+  /* ── SERVICES ── */
+  #services { padding: 100px 2rem; background: var(--light-bg); }
+  .services-grid {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+  .service-card {
+    background: white; border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 36px 32px;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 4px; background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: var(--teal-pale); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+  }
+  .service-icon svg { width: 28px; height: 28px; color: var(--teal); }
+  .service-card h3 { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+  .service-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 100px;
+    background: var(--teal-pale); color: var(--teal); letter-spacing: 0.3px;
+  }
+
+  /* ── MINERALS ── */
+  #minerals { padding: 100px 2rem; background: white; }
+  .minerals-wrap { max-width: 1280px; margin: 0 auto; }
+  .minerals-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px; margin-bottom: 60px;
+  }
+  .mineral-card {
+    border-radius: 14px; padding: 28px 20px; text-align: center;
+    background: var(--light-bg); border: 1px solid var(--border);
+    transition: all 0.3s; cursor: default;
+  }
+  .mineral-card:hover { background: var(--navy); transform: translateY(-3px); box-shadow: var(--shadow); }
+  .mineral-card:hover .mineral-name, .mineral-card:hover .mineral-grade { color: white; }
+  .mineral-card:hover .mineral-grade { color: var(--teal-light); }
+  .mineral-symbol {
+    width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 900; color: white;
+  }
+  .mineral-name { font-weight: 700; font-size: 15px; color: var(--navy); margin-bottom: 6px; }
+  .mineral-grade { font-size: 12px; color: var(--text-muted); letter-spacing: 0.5px; }
+
+  /* ── LOGISTICS ── */
+  #logistics { padding: 100px 2rem; background: var(--navy-dark); }
+  .logistics-inner { max-width: 1280px; margin: 0 auto; }
+  .logistics-inner .section-title, .logistics-inner .eyebrow { color: white; }
+  .logistics-inner .section-sub { color: rgba(255,255,255,0.6); }
+  .logistics-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+  .logistics-card {
+    background: rgba(255,255,255,0.05); border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 32px 28px; transition: all 0.3s;
+  }
+  .logistics-card:hover { background: rgba(46,196,164,0.08); border-color: rgba(46,196,164,0.3); }
+  .logistics-num {
+    font-family: 'Montserrat', sans-serif; font-size: 40px; font-weight: 900;
+    color: var(--teal-light); opacity: 0.25; line-height: 1; margin-bottom: 8px;
+  }
+  .logistics-card h3 { font-size: 17px; font-weight: 700; color: white; margin-bottom: 12px; }
+  .logistics-card p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+  .logistics-icon { font-size: 28px; margin-bottom: 16px; }
+
+  /* ── ABOUT ── */
+  #about { padding: 100px 2rem; background: var(--light-bg); }
+  .about-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative; border-radius: 20px; overflow: hidden;
+    background: var(--navy); aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-visual svg { width: 85%; height: 85%; }
+  .about-badge {
+    position: absolute; bottom: 24px; right: 24px;
+    background: var(--gold); color: white;
+    padding: 14px 20px; border-radius: 12px; text-align: center;
+  }
+  .about-badge strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 900; }
+  .about-badge span { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .about-text .eyebrow { text-align: left; }
+  .about-text .section-title { text-align: left; }
+  .about-text p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+  .about-list { list-style: none; margin-bottom: 32px; }
+  .about-list li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; font-weight: 500; color: var(--text); padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .about-list li::before {
+    content: ''; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--teal-pale); flex-shrink: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%231a8f7a'%3E%3Cpath d='M16.707 5.293a1 1 0 00-1.414 0L8 12.586 4.707 9.293a1 1 0 00-1.414 1.414l4 4a1 1 0 001.414 0l8-8a1 1 0 000-1.414z'/%3E%3C/svg%3E");
+    background-size: 14px; background-repeat: no-repeat; background-position: center;
+  }
+
+  /* ── CONTACT ── */
+  #contact { padding: 100px 2rem; background: white; }
+  .contact-inner { max-width: 1280px; margin: 0 auto; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; margin-top: 56px; }
+  .contact-info h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 24px; }
+  .contact-detail {
+    display: flex; gap: 16px; margin-bottom: 24px;
+    align-items: flex-start;
+  }
+  .contact-detail-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--teal-pale); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-detail-icon svg { width: 20px; height: 20px; color: var(--teal); }
+  .contact-detail-text strong { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+  .contact-detail-text span { font-size: 14px; color: var(--text-muted); }
+  .contact-form { background: var(--light-bg); border-radius: 16px; padding: 40px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text);
+    background: white; transition: border-color 0.2s; outline: none;
+    resize: vertical;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); }
+  .form-group textarea { min-height: 120px; }
+  .form-submit {
+    width: 100%; padding: 15px;
+    background: var(--teal); color: white; font-weight: 700; font-size: 15px;
+    border: none; border-radius: 10px; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: all 0.25s;
+    letter-spacing: 0.3px;
+  }
+  .form-submit:hover { background: var(--teal-light); }
+  .success-msg {
+    display: none; background: var(--teal-pale); border: 1px solid var(--teal);
+    color: var(--teal); padding: 14px 18px; border-radius: 10px;
+    font-size: 14px; font-weight: 600; margin-top: 14px;
+  }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy-dark); color: white; padding: 60px 2rem 0; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-top: 16px; max-width: 260px; }
+  .footer-col h4 { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.8); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; }
+  .footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--teal-light); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 0; font-size: 13px; color: rgba(255,255,255,0.35);
+  }
+
+  /* ── BACK TO TOP ── */
+  #topBtn {
+    position: fixed; bottom: 32px; right: 32px; z-index: 900;
+    width: 46px; height: 46px; border-radius: 12px;
+    background: var(--teal); color: white; border: none; cursor: pointer;
+    display: none; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(26,143,122,0.4);
+    transition: all 0.25s;
+  }
+  #topBtn:hover { background: var(--teal-light); transform: translateY(-2px); }
+  #topBtn svg { width: 20px; height: 20px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 32px; }
+  }
+
+  /* Mobile nav */
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: var(--navy-dark); flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 22px; font-weight: 700; color: white;
+    text-decoration: none; padding: 14px 32px; border-radius: 12px;
+    transition: background 0.2s;
+  }
+  .mobile-menu a:hover { background: rgba(255,255,255,0.06); }
+  .mobile-close {
+    position: absolute; top: 24px; right: 24px;
+    background: none; border: none; color: white; font-size: 28px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo-area">
+      <div class="logo-icon">EEC</div>
+      <div class="logo-text">
+        <strong>EEC Energy</strong>
+        <span>Resources (T) Limited</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#minerals">Minerals</a>
+      <a href="#logistics">Logistics</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Get a Quote</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#minerals" onclick="toggleMenu()">Minerals</a>
+  <a href="#logistics" onclick="toggleMenu()">Logistics</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-slides">
+    <!-- SLIDE 1: Mining Operations -->
+    <div class="slide slide-1 active">
+      <div class="slide-inner">
+        <svg class="scene-svg" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g1" cx="65%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#1a8f7a" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#0a1628" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1400" height="700" fill="url(#g1)"/>
+          <!-- Terrain layers -->
+          <polygon points="0,700 0,400 200,320 400,380 600,300 800,350 1000,280 1200,340 1400,290 1400,700" fill="#0d2a1a" opacity="0.7"/>
+          <polygon points="0,700 0,450 300,380 600,420 900,370 1200,400 1400,360 1400,700" fill="#081a10" opacity="0.8"/>
+          <!-- Drill tower -->
+          <g transform="translate(900, 200)">
+            <polygon points="0,-180 -30,0 30,0" fill="none" stroke="#aaa" stroke-width="3" opacity="0.6"/>
+            <line x1="0" y1="-180" x2="0" y2="100" stroke="#888" stroke-width="4" opacity="0.6"/>
+            <rect x="-50" y="-10" width="100" height="20" rx="4" fill="#666" opacity="0.5"/>
+            <rect x="-40" y="20" width="80" height="15" rx="3" fill="#555" opacity="0.5"/>
+            <line x1="-30" y1="-150" x2="-50" y2="0" stroke="#777" stroke-width="2" opacity="0.4"/>
+            <line x1="30" y1="-150" x2="50" y2="0" stroke="#777" stroke-width="2" opacity="0.4"/>
+          </g>
+          <!-- Crystal clusters -->
+          <g transform="translate(600, 450)" opacity="0.45">
+            <polygon points="0,-60 -15,0 15,0" fill="#1a8f7a"/>
+            <polygon points="20,-45 8,0 32,0" fill="#2ec4a4"/>
+            <polygon points="-20,-50 -32,0 -8,0" fill="#0f6e56"/>
+            <polygon points="40,-35 28,0 52,0" fill="#1a8f7a"/>
+          </g>
+          <!-- Rock formations -->
+          <ellipse cx="300" cy="480" rx="80" ry="30" fill="#8b6a3e" opacity="0.4"/>
+          <ellipse cx="1100" cy="510" rx="60" ry="22" fill="#6b4e2e" opacity="0.3"/>
+          <!-- Shimmer particles -->
+          <circle cx="650" cy="380" r="3" fill="#2ec4a4" opacity="0.7"/>
+          <circle cx="720" cy="360" r="2" fill="#2ec4a4" opacity="0.5"/>
+          <circle cx="580" cy="400" r="2" fill="#1a8f7a" opacity="0.6"/>
+          <circle cx="800" cy="320" r="3" fill="#2ec4a4" opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Mineral Exploration -->
+    <div class="slide slide-2">
+      <div class="slide-inner">
+        <svg class="scene-svg" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g2" cx="50%" cy="60%" r="55%">
+              <stop offset="0%" stop-color="#1a3a2a" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#0a1628" stop-opacity="0.2"/>
+            </radialGradient>
+          </defs>
+          <rect width="1400" height="700" fill="url(#g2)"/>
+          <!-- Geological strata layers -->
+          <rect x="0" y="300" width="1400" height="60" fill="#1a4a2a" opacity="0.4"/>
+          <rect x="0" y="360" width="1400" height="80" fill="#142a1a" opacity="0.5"/>
+          <rect x="0" y="440" width="1400" height="60" fill="#8b6a3e" opacity="0.3"/>
+          <rect x="0" y="500" width="1400" height="80" fill="#5a3a1e" opacity="0.4"/>
+          <rect x="0" y="580" width="1400" height="120" fill="#3a2010" opacity="0.5"/>
+          <!-- Gem crystals large -->
+          <g transform="translate(700, 320)">
+            <polygon points="0,-100 -50,-30 -40,40 0,60 40,40 50,-30" fill="#1a8f7a" opacity="0.5"/>
+            <polygon points="0,-100 -20,-20 0,40 20,-20" fill="#2ec4a4" opacity="0.4"/>
+            <line x1="-50" y1="-30" x2="50" y2="-30" stroke="#2ec4a4" stroke-width="1" opacity="0.3"/>
+            <line x1="-40" y1="40" x2="40" y2="40" stroke="#2ec4a4" stroke-width="1" opacity="0.3"/>
+          </g>
+          <!-- Diamond shape -->
+          <g transform="translate(300, 250)">
+            <polygon points="0,-60 -40,0 0,50 40,0" fill="#4abeff" opacity="0.25"/>
+            <polygon points="0,-60 -20,0 0,20" fill="#7ad4ff" opacity="0.2"/>
+          </g>
+          <!-- Gold nugget suggestion -->
+          <g transform="translate(1050, 430)">
+            <ellipse cx="0" cy="0" rx="45" ry="30" fill="#c8922a" opacity="0.35"/>
+            <ellipse cx="-10" cy="-5" rx="20" ry="14" fill="#e8b040" opacity="0.25"/>
+          </g>
+          <!-- Dots grid (geological survey) -->
+          <g opacity="0.15" fill="#2ec4a4">
+            <circle cx="200" cy="200" r="3"/><circle cx="400" cy="180" r="3"/><circle cx="600" cy="220" r="3"/>
+            <circle cx="800" cy="190" r="3"/><circle cx="1000" cy="210" r="3"/><circle cx="1200" cy="195" r="3"/>
+            <line x1="200" y1="200" x2="1200" y2="195" stroke="#2ec4a4" stroke-width="1" stroke-dasharray="6,8"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Logistics & Transport -->
+    <div class="slide slide-3">
+      <div class="slide-inner">
+        <svg class="scene-svg" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="road" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1a2040" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#1a2040" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#1a2040" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="1400" height="700" fill="#0a1020" opacity="0.3"/>
+          <!-- Road/highway perspective -->
+          <polygon points="500,700 900,700 800,400 600,400" fill="url(#road)" opacity="0.6"/>
+          <!-- Road markings -->
+          <line x1="700" y1="700" x2="700" y2="400" stroke="white" stroke-width="3" stroke-dasharray="30,20" opacity="0.15"/>
+          <!-- Truck silhouette -->
+          <g transform="translate(200, 440)" opacity="0.55">
+            <rect x="0" y="0" width="180" height="70" rx="4" fill="#2a3a50"/>
+            <rect x="130" y="-30" width="80" height="100" rx="6" fill="#1a2a40"/>
+            <rect x="10" y="10" width="110" height="50" rx="3" fill="#1a2540"/>
+            <circle cx="30" cy="75" r="18" fill="#1a1a2a"/>
+            <circle cx="30" cy="75" r="10" fill="#333"/>
+            <circle cx="150" cy="75" r="18" fill="#1a1a2a"/>
+            <circle cx="150" cy="75" r="10" fill="#333"/>
+            <rect x="140" y="15" width="60" height="35" rx="4" fill="#2a4a6a" opacity="0.7"/>
+            <!-- Headlights -->
+            <rect x="210" y="20" width="12" height="8" rx="2" fill="#fff4c0" opacity="0.8"/>
+            <rect x="210" y="40" width="12" height="8" rx="2" fill="#fff4c0" opacity="0.6"/>
+          </g>
+          <!-- Cargo containers -->
+          <g transform="translate(900, 380)" opacity="0.4">
+            <rect x="0" y="0" width="150" height="80" rx="4" fill="#1a4a2a"/>
+            <line x1="50" y1="0" x2="50" y2="80" stroke="#2a6a3a" stroke-width="2"/>
+            <line x1="100" y1="0" x2="100" y2="80" stroke="#2a6a3a" stroke-width="2"/>
+            <rect x="10" y="8" width="130" height="64" rx="2" fill="#1a3a1a" opacity="0.5"/>
+          </g>
+          <!-- Mountains in background -->
+          <polygon points="0,500 150,300 300,480 450,280 600,450 700,200 850,420 1000,260 1150,430 1300,300 1400,400 1400,700 0,700" fill="#0a1828" opacity="0.6"/>
+          <!-- Stars / sky -->
+          <circle cx="100" cy="80" r="2" fill="white" opacity="0.6"/>
+          <circle cx="250" cy="50" r="1.5" fill="white" opacity="0.5"/>
+          <circle cx="1100" cy="70" r="2" fill="white" opacity="0.7"/>
+          <circle cx="1300" cy="100" r="1.5" fill="white" opacity="0.4"/>
+          <circle cx="800" cy="40" r="2" fill="white" opacity="0.6"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Energy & Power -->
+    <div class="slide slide-4">
+      <div class="slide-inner">
+        <svg class="scene-svg" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g4" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#2ec4a4" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#0a1628" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1400" height="700" fill="url(#g4)"/>
+          <!-- Solar panels array -->
+          <g transform="translate(200, 400)" opacity="0.4">
+            <g>
+              <rect x="0" y="0" width="80" height="50" rx="2" fill="#1a3a5a" stroke="#2ec4a4" stroke-width="1"/>
+              <line x1="0" y1="25" x2="80" y2="25" stroke="#2ec4a4" stroke-width="0.5"/>
+              <line x1="40" y1="0" x2="40" y2="50" stroke="#2ec4a4" stroke-width="0.5"/>
+            </g>
+            <g transform="translate(90, 0)">
+              <rect x="0" y="0" width="80" height="50" rx="2" fill="#1a3a5a" stroke="#2ec4a4" stroke-width="1"/>
+              <line x1="0" y1="25" x2="80" y2="25" stroke="#2ec4a4" stroke-width="0.5"/>
+              <line x1="40" y1="0" x2="40" y2="50" stroke="#2ec4a4" stroke-width="0.5"/>
+            </g>
+            <g transform="translate(180, 0)">
+              <rect x="0" y="0" width="80" height="50" rx="2" fill="#1a3a5a" stroke="#2ec4a4" stroke-width="1"/>
+              <line x1="0" y1="25" x2="80" y2="25" stroke="#2ec4a4" stroke-width="0.5"/>
+              <line x1="40" y1="0" x2="40" y2="50" stroke="#2ec4a4" stroke-width="0.5"/>
+            </g>
+            <g transform="translate(45, 60)">
+              <rect x="0" y="0" width="80" height="50" rx="2" fill="#1a3a5a" stroke="#2ec4a4" stroke-width="1"/>
+              <line x1="0" y1="25" x2="80" y2="25" stroke="#2ec4a4" stroke-width="0.5"/>
+              <line x1="40" y1="0" x2="40" y2="50" stroke="#2ec4a4" stroke-width="0.5"/>
+            </g>
+            <g transform="translate(135, 60)">
+              <rect x="0" y="0" width="80" height="50" rx="2" fill="#1a3a5a" stroke="#2ec4a4" stroke-width="1"/>
+              <line x1="0" y1="25" x2="80" y2="25" stroke="#2ec4a4" stroke-width="0.5"/>
+              <line x1="40" y1="0" x2="40" y2="50" stroke="#2ec4a4" stroke-width="0.5"/>
+            </g>
+          </g>
+          <!-- Wind turbines -->
+          <g transform="translate(900, 200)" opacity="0.35">
+            <line x1="0" y1="0" x2="0" y2="220" stroke="#aaa" stroke-width="5"/>
+            <ellipse cx="0" cy="0" rx="5" ry="5" fill="#999"/>
+            <line x1="0" y1="0" x2="0" y2="-80" stroke="#bbb" stroke-width="4" stroke-linecap="round"/>
+            <line x1="0" y1="0" x2="70" y2="40" stroke="#bbb" stroke-width="4" stroke-linecap="round"/>
+            <line x1="0" y1="0" x2="-70" y2="40" stroke="#bbb" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(1100, 240)" opacity="0.25">
+            <line x1="0" y1="0" x2="0" y2="180" stroke="#aaa" stroke-width="4"/>
+            <line x1="0" y1="0" x2="0" y2="-60" stroke="#bbb" stroke-width="3" stroke-linecap="round"/>
+            <line x1="0" y1="0" x2="52" y2="30" stroke="#bbb" stroke-width="3" stroke-linecap="round"/>
+            <line x1="0" y1="0" x2="-52" y2="30" stroke="#bbb" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- Energy circuit lines -->
+          <g opacity="0.18" stroke="#2ec4a4" stroke-width="1.5">
+            <polyline points="500,300 600,300 650,250 800,250 850,200" fill="none" stroke-dasharray="8,6"/>
+            <polyline points="500,350 550,350 600,400 750,400 800,380" fill="none" stroke-dasharray="8,6"/>
+          </g>
+          <!-- Ground line -->
+          <line x1="0" y1="580" x2="1400" y2="580" stroke="#1a3a2a" stroke-width="2" opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Tanzania Landscape & Resources -->
+    <div class="slide slide-5">
+      <div class="slide-inner">
+        <svg class="scene-svg" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0a1020" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#1a0a05" stop-opacity="0.3"/>
+            </linearGradient>
+          </defs>
+          <rect width="1400" height="700" fill="url(#sky)"/>
+          <!-- Mountain silhouette (Kilimanjaro-esque) -->
+          <polygon points="700,100 500,500 900,500" fill="#1a1a2a" opacity="0.7"/>
+          <polygon points="700,100 580,340 820,340" fill="#2a2a3a" opacity="0.4"/>
+          <!-- Snow cap -->
+          <polygon points="700,100 640,220 760,220" fill="white" opacity="0.15"/>
+          <!-- Savanna layers -->
+          <rect x="0" y="500" width="1400" height="200" fill="#1a1005" opacity="0.8"/>
+          <rect x="0" y="540" width="1400" height="160" fill="#1a0a00" opacity="0.5"/>
+          <!-- Acacia trees -->
+          <g opacity="0.4">
+            <g transform="translate(200, 450)">
+              <line x1="0" y1="0" x2="0" y2="-60" stroke="#3a2a10" stroke-width="5"/>
+              <ellipse cx="0" cy="-75" rx="45" ry="20" fill="#1a3a10"/>
+              <ellipse cx="-20" cy="-65" rx="30" ry="15" fill="#1a3a10"/>
+              <ellipse cx="20" cy="-65" rx="30" ry="15" fill="#1a3a10"/>
+            </g>
+            <g transform="translate(1150, 430)">
+              <line x1="0" y1="0" x2="0" y2="-70" stroke="#3a2a10" stroke-width="5"/>
+              <ellipse cx="0" cy="-85" rx="55" ry="22" fill="#1a3a10"/>
+              <ellipse cx="-25" cy="-75" rx="35" ry="16" fill="#1a3a10"/>
+              <ellipse cx="25" cy="-75" rx="35" ry="16" fill="#1a3a10"/>
+            </g>
+            <g transform="translate(1300, 480)">
+              <line x1="0" y1="0" x2="0" y2="-45" stroke="#3a2a10" stroke-width="4"/>
+              <ellipse cx="0" cy="-56" rx="35" ry="15" fill="#1a3a10"/>
+            </g>
+          </g>
+          <!-- Setting sun / horizon glow -->
+          <ellipse cx="700" cy="500" rx="500" ry="80" fill="#c8922a" opacity="0.1"/>
+          <ellipse cx="700" cy="500" rx="300" ry="40" fill="#e8a93a" opacity="0.08"/>
+          <!-- Stars -->
+          <circle cx="150" cy="100" r="2" fill="white" opacity="0.7"/>
+          <circle cx="350" cy="60" r="1.5" fill="white" opacity="0.5"/>
+          <circle cx="1050" cy="80" r="2" fill="white" opacity="0.6"/>
+          <circle cx="1250" cy="50" r="1.5" fill="white" opacity="0.5"/>
+          <circle cx="900" cy="120" r="1.5" fill="white" opacity="0.4"/>
+          <circle cx="450" cy="140" r="2" fill="white" opacity="0.6"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero content changes per slide -->
+  <div class="hero-content">
+    <div class="hero-eyebrow" id="heroEyebrow">Tanzania's Premier Resource Company</div>
+    <h1 class="hero-title" id="heroTitle">
+      Powering Tanzania's <span class="accent">Mineral Future</span>
+    </h1>
+    <p class="hero-subtitle" id="heroSub">
+      EEC Energy Resources delivers world-class mineral exploration, extraction, and integrated logistics solutions across Tanzania and East Africa.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+        Explore Services
+      </a>
+      <a href="#contact" class="btn-outline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.1 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        Contact Us
+      </a>
+    </div>
+  </div>
+
+  <!-- Slide dots -->
+  <div class="slide-dots" id="slideDots">
+    <button class="dot active" onclick="goSlide(0)"></button>
+    <button class="dot" onclick="goSlide(1)"></button>
+    <button class="dot" onclick="goSlide(2)"></button>
+    <button class="dot" onclick="goSlide(3)"></button>
+    <button class="dot" onclick="goSlide(4)"></button>
+  </div>
+
+  <!-- Slide caption -->
+  <div class="slide-caption" id="slideCaption">
+    <strong>Mine Operations</strong>
+    Mineral extraction & processing
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Years in Operation</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Mineral Licenses</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Metric Tons Processed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Logistics Support</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1280px;margin:0 auto;text-align:center;padding:0 2rem;margin-bottom:56px;">
+    <span class="eyebrow">What We Do</span>
+    <h2 class="section-title">Comprehensive Resource Solutions</h2>
+    <p class="section-sub">From geological surveys to final delivery, EEC Energy Resources provides fully integrated services across the resource value chain.</p>
+  </div>
+  <div class="services-grid">
+    <!-- Mineral Exploration -->
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+      </div>
+      <h3>Mineral Exploration</h3>
+      <p>State-of-the-art geological surveys and geophysical studies to identify and evaluate mineral deposits across Tanzania's resource-rich regions.</p>
+      <div class="service-tags">
+        <span class="tag">Geological Survey</span>
+        <span class="tag">Geophysics</span>
+        <span class="tag">Sampling</span>
+      </div>
+    </div>
+    <!-- Mining Operations -->
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>Mining Operations</h3>
+      <p>Full-scale open-pit and underground mining operations managed to international safety and environmental standards with cutting-edge equipment.</p>
+      <div class="service-tags">
+        <span class="tag">Open-Pit</span>
+        <span class="tag">Underground</span>
+        <span class="tag">Processing</span>
+      </div>
+    </div>
+    <!-- Mineral Trading -->
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12M12 12L7 17M12 12L17 17M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10"/></svg>
+      </div>
+      <h3>Mineral Trading & Export</h3>
+      <p>Licensed mineral dealer and exporter connecting Tanzanian resources to international markets, ensuring full regulatory compliance and transparent pricing.</p>
+      <div class="service-tags">
+        <span class="tag">Export Licensed</span>
+        <span class="tag">International Markets</span>
+        <span class="tag">Fair Pricing</span>
+      </div>
+    </div>
+    <!-- Freight Logistics -->
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <h3>Freight & Transportation</h3>
+      <p>Heavy-duty fleet for minerals, equipment, and bulk cargo transport across Tanzania's road and rail network, with GPS tracking and real-time monitoring.</p>
+      <div class="service-tags">
+        <span class="tag">Heavy Haulage</span>
+        <span class="tag">GPS Tracked</span>
+        <span class="tag">Nationwide</span>
+      </div>
+    </div>
+    <!-- Port & Customs -->
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>Port Clearing & Customs</h3>
+      <p>Seamless import and export clearing services at Dar es Salaam, Tanga, and Mtwara ports with dedicated customs brokers and expedited processing.</p>
+      <div class="service-tags">
+        <span class="tag">Dar es Salaam</span>
+        <span class="tag">Customs Brokerage</span>
+        <span class="tag">Fast Clearance</span>
+      </div>
+    </div>
+    <!-- Warehousing -->
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+      </div>
+      <h3>Warehousing & Storage</h3>
+      <p>Secure, climate-appropriate warehousing facilities for minerals, equipment, and commodities with 24/7 security and inventory management systems.</p>
+      <div class="service-tags">
+        <span class="tag">Secure Facilities</span>
+        <span class="tag">Inventory System</span>
+        <span class="tag">24/7 Security</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINERALS -->
+<section id="minerals">
+  <div class="minerals-wrap">
+    <div class="section-header">
+      <span class="eyebrow">Our Portfolio</span>
+      <h2 class="section-title">Minerals We Work With</h2>
+      <p class="section-sub">EEC Energy Resources handles a diverse portfolio of Tanzania's most valuable mineral resources, from precious metals to industrial minerals.</p>
+    </div>
+    <div class="minerals-grid">
+      <div class="mineral-card">
+        <div class="mineral-symbol" style="background:linear-gradient(135deg,#c8922a,#e8b040);">Au</div>
+        <div class="mineral-name">Gold</div>
+        <div class="mineral-grade">Precious Metal · High Grade</div>
+      </div>
+      <div class="mineral-card">
+        <div class="mineral-symbol" style="background:linear-gradient(135deg,#6b7b8a,#9ab0c0);">Tn</div>
+        <div class="mineral-name">Tanzanite</div>
+        <div class="mineral-grade">Gemstone · Exclusive to Tanzania</div>
+      </div>
+      <div class="mineral-card">
+        <div class="mineral-symbol" style="background:linear-gradient(135deg,#4a6080,#7a90a8);">Di</div>
+        <div class="mineral-name">Diamond</div>
+        <div class="mineral-grade">Gemstone · Industrial & Gem</div>
+      </div>
+      <div class="mineral-card">
+        <div class="mineral-symbol" style="background:linear-gradient(135deg,#888,#aaa);">Fe</div>
+        <div class="mineral-name">Iron Ore</div>
+        <div class="mineral-grade">Base Metal · Bulk Export</div>
+      </div>
+      <div class="mineral-card">
+        <div class="mineral-symbol" style="background:linear-gradient(135deg,#4a80b0,#6aaad0);">Ni</div>
+        <div class="mineral-name">Nickel</div>
+        <div class="mineral-grade">Battery Metal · EV Demand</div>
+      </div>
+      <div class="mineral-card">
+        <div class="mineral-symbol" style="background:linear-gradient(135deg,#2a7a5a,#3aaa7a);">CO</div>
+        <div class="mineral-name">Cobalt</div>
+        <div class="mineral-grade">Critical Mineral · Battery Use</div>
+      </div>
+      <div class="mineral-card">
+        <div class="mineral-symbol" style="background:linear-gradient(135deg,#5a3a8a,#8a5ab0);">Lp</div>
+        <div class="mineral-name">Limestone</div>
+        <div class="mineral-grade">Industrial · Construction</div>
+      </div>
+      <div class="mineral-card">
+        <div class="mineral-symbol" style="background:linear-gradient(135deg,#7a6a4a,#a08a60);">Gr</div>
+        <div class="mineral-name">Graphite</div>
+        <div class="mineral-grade">Energy Storage · Industrial</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:16px;">
+      <a href="#contact" class="btn-primary" style="display:inline-flex;">
+        Inquire About Specific Minerals
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LOGISTICS -->
+<section id="logistics">
+  <div class="logistics-inner">
+    <div class="section-header">
+      <span class="eyebrow" style="color:var(--teal-light)">Logistics Network</span>
+      <h2 class="section-title" style="color:white;">End-to-End Supply Chain Management</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.6);">Our logistics arm handles everything from mine-gate to international port — reliably, safely, and on time.</p>
+    </div>
+    <div class="logistics-grid">
+      <div class="logistics-card">
+        <div class="logistics-num">01</div>
+        <div class="logistics-icon">🚛</div>
+        <h3>Mine-to-Port Transport</h3>
+        <p>Dedicated heavy haulage convoys from extraction sites to major Tanzanian ports with secure escort and cargo integrity assurance throughout the journey.</p>
+      </div>
+      <div class="logistics-card">
+        <div class="logistics-num">02</div>
+        <div class="logistics-icon">🏭</div>
+        <h3>Processing & Handling</h3>
+        <p>On-site and central processing facilities for ore beneficiation, sorting, and packaging to meet international export grade specifications.</p>
+      </div>
+      <div class="logistics-card">
+        <div class="logistics-num">03</div>
+        <div class="logistics-icon">🚢</div>
+        <h3>Freight Forwarding</h3>
+        <p>International freight forwarding services handling FCL and LCL containerization, bulk cargo, and specialized shipments to global destinations.</p>
+      </div>
+      <div class="logistics-card">
+        <div class="logistics-num">04</div>
+        <div class="logistics-icon">📋</div>
+        <h3>Documentation & Compliance</h3>
+        <p>Complete trade documentation — certificates of origin, mineral export permits, customs declarations, and insurance — managed in-house by our compliance team.</p>
+      </div>
+      <div class="logistics-card">
+        <div class="logistics-num">05</div>
+        <div class="logistics-icon">📡</div>
+        <h3>Real-Time Tracking</h3>
+        <p>Live cargo tracking via our digital platform, giving clients full visibility of their shipment from pickup to destination port with automated status updates.</p>
+      </div>
+      <div class="logistics-card">
+        <div class="logistics-num">06</div>
+        <div class="logistics-icon">🏗️</div>
+        <h3>Equipment Logistics</h3>
+        <p>Import, transport, and deployment of heavy mining equipment and machinery, including oversized load permits and specialized rigging services.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="gab" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="#1a8f7a" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#0f1e35" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="480" height="360" fill="#0f1e35"/>
+        <rect width="480" height="360" fill="url(#gab)"/>
+        <!-- Tanzania map outline (simplified) -->
+        <polygon points="240,60 300,80 350,100 380,150 370,220 340,280 280,320 220,310 160,280 120,230 130,170 170,120 210,80" fill="none" stroke="#1a8f7a" stroke-width="2" opacity="0.5"/>
+        <!-- Mineral deposit markers -->
+        <circle cx="200" cy="140" r="10" fill="#2ec4a4" opacity="0.7"/>
+        <circle cx="200" cy="140" r="18" fill="none" stroke="#2ec4a4" stroke-width="1.5" opacity="0.3"/>
+        <circle cx="280" cy="180" r="8" fill="#c8922a" opacity="0.7"/>
+        <circle cx="280" cy="180" r="14" fill="none" stroke="#c8922a" stroke-width="1.5" opacity="0.3"/>
+        <circle cx="230" cy="240" r="7" fill="#2ec4a4" opacity="0.6"/>
+        <circle cx="310" cy="140" r="6" fill="#c8922a" opacity="0.6"/>
+        <circle cx="170" cy="220" r="8" fill="#2ec4a4" opacity="0.5"/>
+        <!-- Connection lines -->
+        <line x1="200" y1="140" x2="280" y2="180" stroke="#2ec4a4" stroke-width="1" stroke-dasharray="5,5" opacity="0.3"/>
+        <line x1="280" y1="180" x2="230" y2="240" stroke="#c8922a" stroke-width="1" stroke-dasharray="5,5" opacity="0.3"/>
+        <!-- Labels -->
+        <text x="210" y="136" fill="#2ec4a4" font-size="9" font-family="sans-serif" opacity="0.9">Gold</text>
+        <text x="290" y="176" fill="#c8922a" font-size="9" font-family="sans-serif" opacity="0.9">Tanzanite</text>
+        <text x="240" y="237" fill="#2ec4a4" font-size="9" font-family="sans-serif" opacity="0.8">Graphite</text>
+        <!-- EEC marker (HQ) -->
+        <circle cx="260" cy="290" r="6" fill="white" opacity="0.9"/>
+        <text x="270" y="294" fill="white" font-size="10" font-family="sans-serif" font-weight="bold" opacity="0.9">HQ</text>
+        <!-- Title -->
+        <text x="240" y="35" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="11" font-family="sans-serif" letter-spacing="2">TANZANIA OPERATIONS MAP</text>
+      </svg>
+      <div class="about-badge">
+        <strong>TZ</strong>
+        <span>Operations</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">About EEC Energy</span>
+      <h2 class="section-title">Built on Trust, Driven by Resources</h2>
+      <p>EEC Energy Resources (T) Limited is a Tanzanian-registered company specializing in mineral resource development and integrated logistics services. With deep local expertise and international standards, we bridge Tanzania's mineral wealth to global markets.</p>
+      <p>Our team combines seasoned geologists, mining engineers, and logistics professionals to deliver end-to-end solutions that maximize value for our partners and clients across the resource value chain.</p>
+      <ul class="about-list">
+        <li>Fully licensed under Tanzania Mining Act and TMAA</li>
+        <li>ISO-compliant operations and safety standards</li>
+        <li>Government-approved mineral dealer and exporter</li>
+        <li>Experienced in SADC and international trade corridors</li>
+        <li>Committed to community development and ESG principles</li>
+      </ul>
+      <a href="#contact" class="btn-primary">Partner With Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-header">
+      <span class="eyebrow">Get In Touch</span>
+      <h2 class="section-title">Start a Conversation</h2>
+      <p class="section-sub">Whether you're exploring mineral investment, need logistics support, or want to discuss partnerships — our team is ready to help.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>EEC Energy Resources (T) Limited</h3>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <strong>Head Office</strong>
+            <span>Dar es Salaam, Tanzania</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.1 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <strong>Phone</strong>
+            <span>+255 700 000 000</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <strong>Email</strong>
+            <span>info@eecenergyresources.co.tz</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <strong>Office Hours</strong>
+            <span>Mon – Fri: 8:00 AM – 5:00 PM EAT</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John" id="fname">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith" id="lname">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@company.com" id="femail">
+        </div>
+        <div class="form-group">
+          <label>Company / Organization</label>
+          <input type="text" placeholder="Your company name" id="fcompany">
+        </div>
+        <div class="form-group">
+          <label>Service of Interest</label>
+          <select id="fservice">
+            <option value="">— Select a service —</option>
+            <option>Mineral Exploration</option>
+            <option>Mining Operations</option>
+            <option>Mineral Trading & Export</option>
+            <option>Freight & Transportation</option>
+            <option>Port Clearing & Customs</option>
+            <option>Warehousing & Storage</option>
+            <option>Partnership / Investment</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your project or inquiry…" id="fmsg"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send Inquiry →</button>
+        <div class="success-msg" id="successMsg">
+          ✓ Message sent! Our team will respond within 1–2 business days.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-area" style="margin-bottom:0;">
+          <div class="logo-icon">EEC</div>
+          <div class="logo-text">
+            <strong>EEC Energy</strong>
+            <span>Resources (T) Limited</span>
+          </div>
+        </div>
+        <p>Tanzania's trusted partner in mineral resources and integrated logistics — connecting Africa's resources to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Mineral Exploration</a>
+        <a href="#services">Mining Operations</a>
+        <a href="#services">Mineral Trading</a>
+        <a href="#services">Freight Transport</a>
+        <a href="#services">Port Clearing</a>
+        <a href="#services">Warehousing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Minerals</h4>
+        <a href="#minerals">Gold</a>
+        <a href="#minerals">Tanzanite</a>
+        <a href="#minerals">Diamond</a>
+        <a href="#minerals">Nickel & Cobalt</a>
+        <a href="#minerals">Iron Ore</a>
+        <a href="#minerals">Graphite</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About EEC</a>
+        <a href="#about">Our Team</a>
+        <a href="#logistics">Logistics Network</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#contact">Get a Quote</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 EEC Energy Resources (T) Limited. All rights reserved.</span>
+      <span>Registered in Tanzania · TMAA Licensed</span>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+// ── HERO SLIDESHOW ──
+const slideData = [
+  { eyebrow: "Tanzania's Premier Resource Company", title: "Powering Tanzania's <span class='accent'>Mineral Future</span>", sub: "EEC Energy Resources delivers world-class mineral exploration, extraction, and integrated logistics solutions across Tanzania and East Africa.", caption: { title: "Mine Operations", sub: "Mineral extraction & processing" } },
+  { eyebrow: "Mineral Exploration Division", title: "Unlocking <span class='accent'>Geological Wealth</span> Below the Surface", sub: "Our geologists and surveyors use advanced techniques to identify and evaluate high-grade mineral deposits across Tanzania's rich terrain.", caption: { title: "Mineral Surveys", sub: "Geological mapping & sampling" } },
+  { eyebrow: "Integrated Logistics Network", title: "Moving Resources <span class='accent'>Safely. Reliably.</span>", sub: "From mine gate to international port — EEC Energy's logistics fleet ensures your cargo arrives on time, every time, with full documentation.", caption: { title: "Heavy Haulage", sub: "Mine-to-port transport" } },
+  { eyebrow: "Energy & Sustainability", title: "Responsible Mining for a <span class='accent'>Greener Tomorrow</span>", sub: "EEC Energy integrates renewable energy solutions and environmentally responsible practices into every phase of our mining and logistics operations.", caption: { title: "Clean Energy", sub: "Solar & wind integration" } },
+  { eyebrow: "Tanzania Resources & Heritage", title: "Proudly Tanzanian. <span class='accent'>Globally Connected.</span>", sub: "Rooted in Tanzania's rich landscape, EEC Energy Resources bridges local mineral wealth to global markets while investing in community development.", caption: { title: "Tanzania Operations", sub: "Nationwide resource development" } },
+];
+
+let current = 0;
+let timer;
+
+function goSlide(idx) {
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = idx;
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  const d = slideData[current];
+  document.getElementById('heroEyebrow').textContent = d.eyebrow;
+  document.getElementById('heroTitle').innerHTML = d.title;
+  document.getElementById('heroSub').textContent = d.sub;
+  document.getElementById('slideCaption').innerHTML = `<strong>${d.caption.title}</strong>${d.caption.sub}`;
+}
+
+function nextSlide() {
+  goSlide((current + 1) % 5);
+}
+
+function startAuto() {
+  clearInterval(timer);
+  timer = setInterval(nextSlide, 5000);
+}
+
+startAuto();
+document.querySelectorAll('.dot').forEach((dot, i) => {
+  dot.addEventListener('click', () => { goSlide(i); startAuto(); });
+});
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── BACK TO TOP ──
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('topBtn');
+  btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+});
+
+// ── CONTACT FORM ──
+function submitForm() {
+  const fname = document.getElementById('fname').value.trim();
+  const femail = document.getElementById('femail').value.trim();
+  const fmsg = document.getElementById('fmsg').value.trim();
+  if (!fname || !femail || !fmsg) {
+    alert('Please fill in your name, email, and message.');
+    return;
+  }
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('fname').value = '';
+  document.getElementById('lname').value = '';
+  document.getElementById('femail').value = '';
+  document.getElementById('fcompany').value = '';
+  document.getElementById('fservice').value = '';
+  document.getElementById('fmsg').value = '';
+  setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 6000);
+}
+</script>
+</body>
+</html>
